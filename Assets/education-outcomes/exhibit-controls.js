@@ -87,7 +87,23 @@
   viewport.setAttribute('aria-label', 'Enlarged chart image');
   const enlarged = document.createElement('img');
   viewport.append(enlarged);
-  dialog.append(header, viewport);
+  const toolbar = document.createElement('div');
+  toolbar.className = 'outcome-chart-view-options';
+  const fit = document.createElement('button');
+  const detail = document.createElement('button');
+  fit.type = detail.type = 'button';
+  fit.textContent = 'Fit chart';
+  detail.textContent = 'Show detail';
+  const setDetail = (show) => {
+    viewport.classList.toggle('is-detail', show);
+    fit.setAttribute('aria-pressed', String(!show));
+    detail.setAttribute('aria-pressed', String(show));
+    viewport.scrollTo(0, 0);
+  };
+  fit.addEventListener('click', () => setDetail(false));
+  detail.addEventListener('click', () => setDetail(true));
+  toolbar.append(fit, detail);
+  dialog.append(header, toolbar, viewport);
   document.body.append(dialog);
   let opener;
 
@@ -107,7 +123,7 @@
     button.textContent = 'Enlarge chart';
     button.setAttribute('aria-label', 'Enlarge ' + name + ' chart');
     button.setAttribute('aria-haspopup', 'dialog');
-    image.closest('.outcome-exhibit-scroll').append(button);
+    image.closest('.outcome-exhibit-scroll').before(button);
     image.classList.add('outcome-exhibit-enlargeable');
     image.addEventListener('click', () => button.click());
     button.addEventListener('click', () => {
@@ -119,7 +135,7 @@
       enlarged.height = Number(image.getAttribute('height'));
       dialog.showModal();
       document.body.classList.add('outcome-chart-dialog-open');
-      viewport.scrollTo(0, 0);
+      setDetail(false);
       close.focus();
     });
   }

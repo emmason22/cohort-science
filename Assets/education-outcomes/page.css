@@ -2019,7 +2019,8 @@
 
 .education-outcomes .outcome-topic-switcher select,
 .education-outcomes .outcome-chart-enlarge,
-.education-outcomes .outcome-chart-close {
+.education-outcomes .outcome-chart-close,
+.education-outcomes .outcome-chart-view-options button {
   min-height: 44px;
   max-width: 100%;
   padding: .4rem .75rem;
@@ -2033,7 +2034,7 @@
 
 .education-outcomes .outcome-chart-enlarge {
   display: block;
-  margin: .6rem 0 0 auto;
+  margin: 0 clamp(.65rem, 2vw, 1.35rem) .65rem auto;
 }
 
 .education-outcomes .outcome-exhibit-enlargeable {
@@ -2080,11 +2081,29 @@
   overscroll-behavior: contain;
 }
 
+.education-outcomes .outcome-chart-view-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  padding: .45rem .75rem;
+  background: #f5f9fc;
+}
+
+.education-outcomes .outcome-chart-view-options button[aria-pressed="true"] {
+  border-color: #102c49;
+  background: #102c49;
+  color: #fff;
+}
+
 .education-outcomes .outcome-chart-dialog-image img {
   display: block;
-  width: max(100%, 1050px);
+  width: 100%;
   max-width: none;
   height: auto;
+}
+
+.education-outcomes .outcome-chart-dialog-image.is-detail img {
+  width: max(100%, 1200px);
 }
 
 .education-outcomes.outcome-chart-dialog-open {
@@ -2092,9 +2111,39 @@
 }
 
 .education-outcomes :is(.outcome-topic-switcher select, .outcome-chart-enlarge,
-  .outcome-chart-close, .outcome-chart-dialog-image, .hero-report-grid):focus-visible {
+  .outcome-chart-close, .outcome-chart-dialog-image, .outcome-chart-view-options button,
+  .hero-report-grid):focus-visible {
   outline: 3px solid #087891;
   outline-offset: -3px;
+}
+
+@media (max-width: 600px) {
+  .education-outcomes .outcome-topic[open] > summary,
+  .education-outcomes .outcome-topic-description,
+  .education-outcomes .outcome-topic-grid {
+    padding-inline: .45rem;
+  }
+
+  .education-outcomes .outcome-topic .outcome-response {
+    padding: .55rem;
+  }
+
+  .education-outcomes .outcome-exhibit-scroll {
+    padding: .25rem;
+  }
+
+  .education-outcomes .outcome-topic .outcome-example .outcome-card-header {
+    padding: .65rem;
+  }
+
+  .education-outcomes .outcome-chart-dialog {
+    width: calc(100% - .5rem);
+    max-height: 94dvh;
+  }
+
+  .education-outcomes .outcome-chart-dialog-image {
+    max-height: calc(94dvh - 8rem);
+  }
 }
 
 .education-outcomes .hero-report-arrow {
