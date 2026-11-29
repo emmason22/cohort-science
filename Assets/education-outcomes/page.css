@@ -1868,48 +1868,8 @@
   display: block;
   width: 100%;
   height: auto;
-  max-height: 18rem;
-  background: #f6f9fc;
+  background: #fff;
   border-block-start: 1px solid #dbe6ee;
-}
-
-.education-outcomes .outcome-exhibit text {
-  fill: #183b56;
-  font: 600 15px Inter, system-ui, sans-serif;
-}
-
-.education-outcomes .exhibit-track {
-  fill: #d6e6ee;
-}
-
-.education-outcomes .exhibit-fill {
-  fill: #087891;
-}
-
-.education-outcomes .exhibit-guide,
-.education-outcomes .exhibit-line {
-  fill: none;
-  stroke-linecap: round;
-}
-
-.education-outcomes .exhibit-guide {
-  stroke: #b3ccd9;
-}
-
-.education-outcomes .exhibit-line {
-  stroke: #087891;
-}
-
-.education-outcomes .exhibit-endpoint-link {
-  stroke-width: 2;
-  stroke-dasharray: 5 5;
-}
-
-.education-outcomes .exhibit-flow {
-  fill: none;
-  stroke: #77b8c6;
-  stroke-width: 8;
-  stroke-linecap: round;
 }
 
 .education-outcomes .outcome-exhibit-source {
@@ -1923,13 +1883,9 @@
     animation: outcomes-hero-enter 420ms ease-out both;
   }
 
-  .education-outcomes .outcome-topic[open] .outcome-exhibit .exhibit-fill,
-  .education-outcomes .outcome-topic[open] .outcome-exhibit .exhibit-flow,
-  .education-outcomes .outcome-topic[open] .outcome-exhibit .exhibit-endpoint-link {
-    transform-box: fill-box;
-    animation: outcome-exhibit-enter 550ms ease-out both;
+  .education-outcomes .outcome-topic[open] .outcome-exhibit {
+    animation: outcome-exhibit-enter 500ms ease-out both;
   }
-
 }
 
 @keyframes outcomes-hero-enter {
