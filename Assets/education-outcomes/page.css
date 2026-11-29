@@ -1864,12 +1864,29 @@
   }
 }
 
+.education-outcomes .outcome-exhibit-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border-block-start: 1px solid #dbe6ee;
+  background: #fff;
+}
+
+.education-outcomes .outcome-exhibit-scroll:focus-visible {
+  outline: 2px solid #087891;
+  outline-offset: -2px;
+}
+
 .education-outcomes .outcome-exhibit {
   display: block;
   width: 100%;
   height: auto;
-  background: #fff;
-  border-block-start: 1px solid #dbe6ee;
+}
+
+@media (max-width: 900px) {
+  .education-outcomes .outcome-exhibit {
+    min-width: 720px;
+    max-width: none;
+  }
 }
 
 .education-outcomes .outcome-exhibit-source {
