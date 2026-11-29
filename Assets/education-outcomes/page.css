@@ -313,6 +313,28 @@
     animation: why-background-in 620ms ease-out both;
   }
 
+  .education-outcomes .why-background-in :is(.outcomes-eyebrow, h2) {
+    animation: why-item-enter 400ms ease-out backwards;
+  }
+
+  .education-outcomes .why-background-in h2 {
+    animation-delay: 70ms;
+  }
+
+  .education-outcomes .why-background-in .outcomes-why-list li {
+    --why-delay: 180ms;
+    animation: why-item-enter 450ms cubic-bezier(.18,.75,.24,1) var(--why-delay) backwards;
+  }
+
+  .education-outcomes .why-background-in .outcomes-why-list li:nth-child(2) { --why-delay: 275ms; }
+  .education-outcomes .why-background-in .outcomes-why-list li:nth-child(3) { --why-delay: 370ms; }
+  .education-outcomes .why-background-in .outcomes-why-list li:nth-child(4) { --why-delay: 465ms; }
+  .education-outcomes .why-background-in .outcomes-why-list li:nth-child(5) { --why-delay: 560ms; }
+
+  .education-outcomes .why-background-in .outcomes-why-list li::before {
+    animation: why-accent 500ms ease-out calc(var(--why-delay) + 120ms) backwards;
+  }
+
   .education-outcomes .outcomes-why.why-background-in::after {
     position: absolute;
     inset-inline-start: 0;
@@ -329,6 +351,17 @@
 @keyframes why-background-in {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0); }
+}
+
+@keyframes why-item-enter {
+  from { opacity: 0; transform: translateY(.7rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes why-accent {
+  from { opacity: .35; transform: scale(.65); box-shadow: 0 0 0 0 #83ebed90; }
+  48% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 0 .38rem #83ebed65; }
+  to { opacity: 1; transform: scale(1); box-shadow: 0 0 0 .16rem #83ebed30; }
 }
 
 @keyframes why-teal-sweep {

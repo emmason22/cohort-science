@@ -144,10 +144,7 @@ if (!reduceRevealMotion.matches && 'IntersectionObserver' in window && 'animate'
 
     if (why) {
       why.classList.add('why-background-in');
-      why.querySelectorAll('.outcomes-why-list li').forEach((card, index) => card.animate(
-        [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
-        { duration: 340, delay: 145 + index * 105, easing: 'ease-out', fill: 'backwards' }
-      ));
+      return;
     }
     target.animate(
       [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'translateY(0)' }],
