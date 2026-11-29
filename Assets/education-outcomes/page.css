@@ -1879,14 +1879,8 @@
 .education-outcomes .outcome-exhibit {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
-}
-
-@media (max-width: 900px) {
-  .education-outcomes .outcome-exhibit {
-    min-width: 720px;
-    max-width: none;
-  }
 }
 
 .education-outcomes .outcome-exhibit-source {
@@ -1911,8 +1905,8 @@
 }
 
 @keyframes outcome-exhibit-enter {
-  from { opacity: 0; clip-path: inset(0 100% 0 0); }
-  to { opacity: 1; clip-path: inset(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .education-outcomes .outcomes-footnote {
