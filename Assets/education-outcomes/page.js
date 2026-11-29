@@ -43,11 +43,8 @@ const reportNext = document.querySelector('[data-report-next]');
 
 if (reportCarousel && reportPrevious && reportNext) {
   const reportSlides = Array.from(reportCarousel.querySelectorAll('.hero-report'));
-  const reportInteractionRegion = reportCarousel.closest('.hero-report-showcase') || reportCarousel;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let activeReport = 0;
-  let pointerPaused = false;
-  let focusPaused = false;
   let scrollTimer;
   let coverEntrance = [];
 
@@ -110,16 +107,8 @@ if (reportCarousel && reportPrevious && reportNext) {
   reportPrevious.addEventListener('click', () => showReport(activeReport - 1));
   reportNext.addEventListener('click', () => showReport(activeReport + 1));
   reportCarousel.addEventListener('scroll', syncReportPosition, { passive: true });
-  reportInteractionRegion.addEventListener('pointerenter', () => { pointerPaused = true; });
-  reportInteractionRegion.addEventListener('pointerleave', () => { pointerPaused = false; });
-  reportInteractionRegion.addEventListener('focusin', () => { focusPaused = true; });
-  reportInteractionRegion.addEventListener('focusout', () => { focusPaused = false; });
   window.addEventListener('resize', () => showReport(Math.min(activeReport, getLastReportIndex()), 'auto'));
 
-  window.setInterval(() => {
-    if (reducedMotion.matches || pointerPaused || focusPaused || document.hidden) return;
-    showReport(activeReport + 1);
-  }, 3600);
 }
 
 const reduceRevealMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

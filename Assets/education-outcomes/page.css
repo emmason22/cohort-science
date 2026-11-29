@@ -1809,6 +1809,61 @@
   min-width: 0;
 }
 
+.education-outcomes .hero-report.is-active img {
+  outline: 2px solid #087891;
+  outline-offset: -2px;
+}
+
+.education-outcomes .hero-report-arrow {
+  background: #102c49;
+  color: #fff;
+  border-color: #fff;
+}
+
+.education-outcomes .hero-report-arrow:hover {
+  background: #176373;
+  color: #fff;
+}
+
+.education-outcomes .outcome-topic[open] > summary {
+  background: #e0eff6;
+  color: #102c49;
+}
+
+.education-outcomes .outcome-topic > summary:focus-visible,
+.education-outcomes .hero-report-arrow:focus-visible {
+  outline: 3px solid #087891;
+  outline-offset: -3px;
+}
+
+.education-outcomes .outcome-topic .outcome-example {
+  border: 1px solid #b8ceda;
+  border-radius: .85rem;
+  background: #fff;
+  box-shadow: 0 .5rem 1.5rem #102c491a;
+}
+
+.education-outcomes .outcome-topic .outcome-answer-stat {
+  gap: .3rem .9rem;
+  padding: .75rem .9rem;
+  border: 1px solid #c3dce7;
+  border-inline-start: 4px solid #087891;
+  border-radius: .45rem;
+  background: #edf6fa;
+}
+
+.education-outcomes .outcome-answer-stat strong {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .education-outcomes .outcome-topic > summary {
+    min-height: 3rem;
+    padding-block: .65rem;
+    font-size: 1.25rem;
+  }
+}
+
 .education-outcomes #example-3 .outcome-answer-stat::after {
   content: "";
   display: block;
