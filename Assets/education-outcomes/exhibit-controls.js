@@ -1,10 +1,21 @@
 (() => {
   const demo = document.querySelector('.outcome-demo');
-  const topics = [...document.querySelectorAll('.outcome-topic')];
-  if (!demo || !topics.length) return;
+  const topicList = demo?.querySelector('.outcome-topics');
+  const topics = [...(topicList?.querySelectorAll('.outcome-topic') || [])];
+  if (!topics.length) return;
 
   const switcher = document.createElement('div');
   switcher.className = 'outcome-topic-switcher';
+  const navigator = document.createElement('nav');
+  navigator.className = 'outcome-topic-navigation';
+  navigator.setAttribute('aria-label', 'Outcomes examples');
+  const links = new Map();
+  const openTopic = (topic) => {
+    const hash = '#' + topic.id;
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    topic.open = true;
+    requestAnimationFrame(() => topic.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  };
   const select = document.createElement('select');
   select.setAttribute('aria-label', 'Choose an outcomes example');
   const placeholder = new Option('Choose an example', '');
@@ -13,19 +24,48 @@
   for (const topic of topics) {
     const name = topic.querySelector('.outcome-topic-name').textContent.trim();
     select.add(new Option(name, topic.id));
+    const link = document.createElement('a');
+    link.href = '#' + topic.id;
+    link.textContent = name;
+    link.addEventListener('click', (event) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openTopic(topic);
+    });
+    links.set(topic.id, link);
+    navigator.append(link);
   }
-  const sync = () => { select.value = topics.find((topic) => topic.open)?.id || ''; };
+  const layout = document.createElement('div');
+  layout.className = 'outcome-exhibit-layout';
+  topicList.before(layout);
+  layout.append(navigator, topicList);
+  const sync = () => {
+    const active = topics.find((topic) => topic.open)?.id || '';
+    select.value = active;
+    for (const [id, link] of links) {
+      if (id === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  };
   switcher.append(select);
-  demo.querySelector('.outcome-demo-intro').after(switcher);
+  layout.before(switcher);
   select.addEventListener('change', () => {
     const topic = topics.find((item) => item.id === select.value);
-    if (!topic) return;
-    history.pushState(null, '', '#' + topic.id);
-    topic.open = true;
-    requestAnimationFrame(() => topic.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    if (topic) openTopic(topic);
   });
   for (const topic of topics) topic.addEventListener('toggle', sync);
   sync();
+
+  const methodology = demo.querySelector('#outcomes-methodology');
+  const openMethodology = () => {
+    if (methodology && location.hash === '#outcomes-methodology') methodology.open = true;
+  };
+  demo.querySelector('.outcome-methodology-link')?.addEventListener('click', (event) => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (methodology) methodology.open = true;
+  });
+  window.addEventListener('hashchange', openMethodology);
+  openMethodology();
 
   if (typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
   const dialog = document.createElement('dialog');
