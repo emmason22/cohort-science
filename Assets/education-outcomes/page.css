@@ -1717,9 +1717,9 @@
 
 .education-outcomes .outcome-topic-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: clamp(1rem, 2.5vw, 2rem);
+  gap: clamp(.8rem, 1.6vw, 1.25rem);
   padding-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 
@@ -1926,8 +1926,30 @@
   margin-inline-start: .18em;
 }
 
-@media (max-width: 760px) {
-  .education-outcomes .outcome-topic-grid {
+.education-outcomes .outcome-topic-grid > div:first-child {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: .25rem 1rem;
+  padding: .7rem 1rem;
+  border: 1px solid #afcbd8;
+  border-radius: .7rem;
+  background: #fff;
+}
+
+.education-outcomes .outcome-topic-grid > div:first-child .outcome-example-label {
+  margin: 0;
+}
+
+.education-outcomes .outcome-topic-grid > div:first-child .outcome-question-card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 340px) {
+  .education-outcomes .outcome-topic-grid > div:first-child {
     grid-template-columns: minmax(0, 1fr);
   }
 }
