@@ -291,7 +291,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding: clamp(1.4rem, 2.5vw, 2rem) 0;
+  padding: clamp(1rem, 2vw, 1.65rem) 0;
   border-top: 1px solid rgba(31, 79, 126, .1);
   border-bottom: 1px solid rgba(31, 79, 126, .12);
   background: #1f4f7e;
@@ -301,7 +301,10 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: var(--workspace-navy);
+  background:
+    radial-gradient(ellipse at 88% 0%, #187487 0%, transparent 55%),
+    repeating-linear-gradient(135deg, transparent 0 27px, #a7e8f012 27px 28px),
+    linear-gradient(110deg, #102c49, #183f67);
   content: "";
 }
 
@@ -338,7 +341,7 @@
 }
 
 .education-outcomes .outcomes-why h2 {
-  margin: 0 0 .8rem;
+  margin: 0 0 .65rem;
   color: #fff;
   font-family: "Spectral", Georgia, serif;
   font-size: clamp(2.25rem, 4vw, 3.35rem);
@@ -346,13 +349,14 @@
 }
 
 .education-outcomes .outcomes-why .outcomes-eyebrow {
-  color: #bfe7f1;
+  margin-block-end: .2rem;
+  color: #9de8ee;
 }
 
 .education-outcomes .outcomes-why-list {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: .75rem;
+  gap: clamp(.45rem, 1vw, .85rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -362,13 +366,14 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: .65rem;
+  gap: .55rem;
   min-height: 0;
-  padding: .7rem .8rem;
-  border: 1px solid var(--workspace-line);
-  border-radius: .55rem;
-  background: #fff;
-  color: var(--workspace-ink);
+  padding: .7rem .75rem;
+  border: 1px solid #8bdce163;
+  border-radius: .65rem;
+  background: linear-gradient(135deg, #ffffff1f, #ffffff0d);
+  box-shadow: 0 .3rem .75rem #071d332e, inset 0 1px #ffffff1a;
+  color: #fff;
   font-size: .95rem;
   font-weight: 700;
   line-height: 1.35;
@@ -400,10 +405,11 @@
 }
 
 .education-outcomes .outcomes-why-list li::before {
-  flex: 0 0 .25rem;
-  height: 1.3rem;
-  border-radius: .25rem;
-  background: #087891;
+  flex: 0 0 .45rem;
+  height: .45rem;
+  border-radius: 50%;
+  background: #83ebed;
+  box-shadow: 0 0 0 .16rem #83ebed30;
   content: "";
 }
 
@@ -1334,7 +1340,11 @@
   }
 
   .education-outcomes .outcomes-why-list li {
-    min-height: 0;
+    padding: .55rem .65rem;
+  }
+
+  .education-outcomes .outcomes-why-list li:last-child {
+    grid-column: 1 / -1;
   }
 
   .education-outcomes .outcome-dashboard-toolbar {
