@@ -1799,6 +1799,35 @@
   min-width: 0;
 }
 
+.education-outcomes #example-3 .outcome-answer-stat::after {
+  content: "";
+  display: block;
+  flex: 0 0 100%;
+  height: .45rem;
+  border-radius: 1rem;
+  background: linear-gradient(to right, #236283 44.4%, #dce6ee 44.4%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .education-outcomes .outcomes-hero-copy {
+    animation: outcomes-hero-enter 420ms ease-out both;
+  }
+
+  .education-outcomes #example-3[open] .outcome-answer-stat::after {
+    animation: feeder-share-enter 650ms ease-out both;
+  }
+}
+
+@keyframes outcomes-hero-enter {
+  from { opacity: 0; transform: translateY(.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes feeder-share-enter {
+  from { clip-path: inset(0 100% 0 0 round 1rem); }
+  to { clip-path: inset(0 round 1rem); }
+}
+
 .education-outcomes .outcomes-footnote {
   max-width: 65ch;
   margin: 0;
