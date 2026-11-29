@@ -1,5 +1,13 @@
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
+const navigation = performance.getEntriesByType('navigation')[0];
+if (navigation?.type === 'reload' &&
+    (location.hash === '#dashboard-preview' || /^#example-[1-8]$/.test(location.hash))) {
+  const cleanUrl = new URL(location.href);
+  cleanUrl.hash = '';
+  history.replaceState(history.state, '', cleanUrl);
+}
+
 const openAtHero = () => {
   if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
 };
