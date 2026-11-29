@@ -106,6 +106,11 @@ if (reportCarousel && reportPrevious && reportNext) {
 
   reportPrevious.addEventListener('click', () => showReport(activeReport - 1));
   reportNext.addEventListener('click', () => showReport(activeReport + 1));
+  reportCarousel.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showReport(activeReport + (event.key === 'ArrowRight' ? 1 : -1));
+  });
   reportCarousel.addEventListener('scroll', syncReportPosition, { passive: true });
   window.addEventListener('resize', () => showReport(Math.min(activeReport, getLastReportIndex()), 'auto'));
 
@@ -220,6 +225,12 @@ if (topics.length) {
       full.classList.remove('is-typing');
       typed.textContent = '';
     };
+
+    topic.addEventListener('exhibit-motion-start', () => {
+      restoreQuestion();
+      topicAnimations.forEach((animation) => animation.finish());
+      topicAnimations = [];
+    });
 
     topic.addEventListener('toggle', () => {
       topicAnimations.forEach((animation) => animation.cancel());

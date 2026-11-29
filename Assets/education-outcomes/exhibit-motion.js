@@ -127,6 +127,7 @@
         return;
       }
       if (!backdrop) return;
+      topic.dispatchEvent(new Event('exhibit-motion-start'));
       canvas.width = backdrop.width;
       canvas.height = backdrop.height;
       const started = performance.now();

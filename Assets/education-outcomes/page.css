@@ -1908,6 +1908,104 @@
   color: #415869;
 }
 
+.education-outcomes .outcome-topic-switcher {
+  position: sticky;
+  top: 5.25rem;
+  z-index: 4;
+  width: fit-content;
+  max-width: 100%;
+  margin-block: .75rem;
+  padding: .35rem;
+  border: 1px solid #c3dce7;
+  border-radius: .55rem;
+  background: #f5f9fc;
+}
+
+.education-outcomes .outcome-topic-switcher select,
+.education-outcomes .outcome-chart-enlarge,
+.education-outcomes .outcome-chart-close {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .4rem .75rem;
+  border: 1px solid #587d94;
+  border-radius: .4rem;
+  background: #fff;
+  color: #102c49;
+  font: 600 1rem Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.education-outcomes .outcome-chart-enlarge {
+  display: block;
+  margin: .6rem 0 0 auto;
+}
+
+.education-outcomes .outcome-exhibit-enlargeable {
+  cursor: zoom-in;
+}
+
+.education-outcomes .outcome-chart-dialog {
+  width: min(77rem, calc(100% - 1rem));
+  max-width: none;
+  max-height: min(90dvh, 60rem);
+  padding: 0;
+  border: 1px solid #587d94;
+  border-radius: .75rem;
+  background: #fff;
+}
+
+.education-outcomes .outcome-chart-dialog::backdrop {
+  background: #102c49cc;
+}
+
+.education-outcomes .outcome-chart-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .65rem 1rem;
+  border-bottom: 1px solid #c3dce7;
+}
+
+.education-outcomes .outcome-chart-dialog h2 {
+  margin: 0;
+  color: #102c49;
+  font-size: clamp(1.15rem, 3vw, 1.55rem);
+}
+
+.education-outcomes .outcome-chart-close {
+  min-width: 44px;
+  font-size: 1.45rem;
+}
+
+.education-outcomes .outcome-chart-dialog-image {
+  max-height: min(76dvh, 52rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.education-outcomes .outcome-chart-dialog-image img {
+  display: block;
+  width: max(100%, 1050px);
+  max-width: none;
+  height: auto;
+}
+
+.education-outcomes.outcome-chart-dialog-open {
+  overflow: hidden;
+}
+
+.education-outcomes :is(.outcome-topic-switcher select, .outcome-chart-enlarge,
+  .outcome-chart-close, .outcome-chart-dialog-image, .hero-report-grid):focus-visible {
+  outline: 3px solid #087891;
+  outline-offset: -3px;
+}
+
+.education-outcomes .hero-report-arrow {
+  min-width: 44px;
+  min-height: 44px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .education-outcomes .outcomes-hero-copy {
     animation: outcomes-hero-enter 420ms ease-out both;
