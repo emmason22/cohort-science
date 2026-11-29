@@ -1867,9 +1867,15 @@
 .education-outcomes .outcome-exhibit {
   display: block;
   width: 100%;
-  height: clamp(5.5rem, 18vw, 11rem);
-  padding: .6rem;
-  background: #f1f7fa;
+  height: auto;
+  max-height: 18rem;
+  background: #f6f9fc;
+  border-block-start: 1px solid #dbe6ee;
+}
+
+.education-outcomes .outcome-exhibit text {
+  fill: #183b56;
+  font: 600 15px Inter, system-ui, sans-serif;
 }
 
 .education-outcomes .exhibit-track {
@@ -1894,6 +1900,18 @@
   stroke: #087891;
 }
 
+.education-outcomes .exhibit-endpoint-link {
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+
+.education-outcomes .exhibit-flow {
+  fill: none;
+  stroke: #77b8c6;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
 .education-outcomes .outcome-exhibit-source {
   margin: .65rem 1rem 1rem;
   font-size: .875rem;
@@ -1906,15 +1924,12 @@
   }
 
   .education-outcomes .outcome-topic[open] .outcome-exhibit .exhibit-fill,
-  .education-outcomes .outcome-topic[open] .outcome-exhibit .exhibit-ring {
+  .education-outcomes .outcome-topic[open] .outcome-exhibit .exhibit-flow,
+  .education-outcomes .outcome-topic[open] .outcome-exhibit .exhibit-endpoint-link {
     transform-box: fill-box;
     animation: outcome-exhibit-enter 550ms ease-out both;
   }
 
-  .education-outcomes .outcome-topic[open] .outcome-exhibit path[pathLength] {
-    stroke-dasharray: 100;
-    animation: outcome-exhibit-draw 600ms ease-out both;
-  }
 }
 
 @keyframes outcomes-hero-enter {
@@ -1925,11 +1940,6 @@
 @keyframes outcome-exhibit-enter {
   from { opacity: 0; clip-path: inset(0 100% 0 0); }
   to { opacity: 1; clip-path: inset(0); }
-}
-
-@keyframes outcome-exhibit-draw {
-  from { stroke-dashoffset: 100; }
-  to { stroke-dashoffset: 0; }
 }
 
 .education-outcomes .outcomes-footnote {
