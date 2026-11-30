@@ -230,6 +230,43 @@
   to { transform: translate3d(12px, -8px, 0); }
 }
 
+.education-outcomes .report-cover {
+  position: relative;
+  container-type: inline-size;
+  transform: rotate(1.25deg) scale(.985);
+  transform-origin: center bottom;
+  transition: transform .42s ease;
+}
+
+.education-outcomes .hero-report.is-active .report-cover {
+  transform: none;
+}
+
+.education-outcomes .report-cover-title {
+  position: absolute;
+  inset: 20.6% 40.5% auto 5.4%;
+  min-height: 12.8%;
+  padding: .35cqi .65cqi;
+  background: #113748;
+  box-shadow: 0 0 .65cqi .5cqi #113748;
+  color: #f5f7f8;
+  font: 400 4.15cqi / 1.12 Georgia, serif;
+  pointer-events: none;
+}
+
+.education-outcomes .report-cover--narrow .report-cover-title {
+  right: 42.5%;
+}
+
+.education-outcomes .report-cover--tall .report-cover-title {
+  min-height: 19%;
+}
+
+.education-outcomes .report-cover--harvard .report-cover-title {
+  background: #113b4d;
+  box-shadow: 0 0 .65cqi .5cqi #113b4d;
+}
+
 .education-outcomes .hero-report img {
   display: block;
   width: 100%;
@@ -238,15 +275,12 @@
   border-radius: .3rem;
   background: #fff;
   box-shadow: 0 14px 30px rgba(16, 44, 73, .13);
-  transform: rotate(1.25deg) scale(.985);
-  transform-origin: center bottom;
-  transition: border-color .4s ease, box-shadow .4s ease, transform .42s ease;
+  transition: border-color .4s ease, box-shadow .4s ease;
 }
 
 .education-outcomes .hero-report.is-active img {
   border-color: rgba(111, 196, 220, .72);
   box-shadow: 0 20px 38px rgba(16, 44, 73, .26), 0 4px 10px rgba(16, 44, 73, .12), 0 0 0 2px rgba(111, 196, 220, .2);
-  transform: none;
 }
 
 .education-outcomes .hero-report-arrow {
@@ -431,6 +465,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .education-outcomes .hero-report,
+  .education-outcomes .report-cover,
   .education-outcomes .hero-report img,
   .education-outcomes .is-revealed {
     transition: none;
