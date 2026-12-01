@@ -61,6 +61,12 @@
   };
   switcher.append(select);
   layout.before(switcher);
+  examplesLabel.addEventListener('click', (event) => {
+    if (examples.open || topics.some((topic) => topic.open)) return;
+    event.preventDefault();
+    const picker = switcher.getClientRects().length ? select : navigator.querySelector('a');
+    picker?.focus();
+  });
   select.addEventListener('change', () => {
     const topic = topics.find((item) => item.id === select.value);
     if (topic) openTopic(topic);

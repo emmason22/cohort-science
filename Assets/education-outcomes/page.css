@@ -2021,6 +2021,11 @@
   border: 0;
 }
 
+.education-outcomes .outcome-research-examples .outcome-topic:not([open]),
+.education-outcomes .outcome-research-examples .outcome-topics:not(:has(.outcome-topic[open])) {
+  display: none;
+}
+
 .education-outcomes .outcome-research-examples .outcome-topic > summary {
   padding: .8rem 1rem;
   border: 1px solid #b8d4e5;
