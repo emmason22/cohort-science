@@ -215,8 +215,6 @@ if (clientIdentification) {
 const topics = Array.from(document.querySelectorAll('.outcome-topic'));
 if (topics.length) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const featured = document.getElementById('example-6');
-  let featuredOpening = false;
   for (const topic of topics) {
     const question = topic.querySelector('.outcome-question-card');
     const full = question.querySelector('.question-full');
@@ -250,7 +248,6 @@ if (topics.length) {
         return;
       }
 
-      if (topic === featured && featuredOpening) featuredOpening = false;
       else history.replaceState(null, '', '#' + topic.id);
       const cards = topic.querySelector('.outcome-topic-grid');
       if (!reduceMotion.matches && cards.animate) {
@@ -294,10 +291,6 @@ if (topics.length) {
   };
   window.addEventListener('hashchange', openLinkedTopic);
   openLinkedTopic();
-  if (featured && (!location.hash || location.hash === '#dashboard-preview')) {
-    featuredOpening = true;
-    featured.open = true;
-  }
 }
 
 const methodology = document.querySelector('.outcome-methodology');

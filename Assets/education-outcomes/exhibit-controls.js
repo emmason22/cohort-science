@@ -10,9 +10,16 @@
   navigator.className = 'outcome-topic-navigation';
   navigator.setAttribute('aria-label', 'Outcomes examples');
   const links = new Map();
+  const examples = document.createElement('details');
+  examples.className = 'outcome-research-examples';
+  const examplesLabel = document.createElement('summary');
+  examplesLabel.className = 'button';
+  examplesLabel.textContent = 'View examples of institutional research';
+  examples.append(examplesLabel);
   const openTopic = (topic) => {
     const hash = '#' + topic.id;
     if (location.hash !== hash) history.pushState(null, '', hash);
+    examples.open = true;
     topic.open = true;
     requestAnimationFrame(() => topic.scrollIntoView({ block: 'start', behavior: 'instant' }));
   };
@@ -38,7 +45,13 @@
   const layout = document.createElement('div');
   layout.className = 'outcome-exhibit-layout';
   topicList.before(layout);
-  layout.append(navigator, topicList);
+  layout.append(navigator, examples);
+  examples.append(topicList);
+  const revealLinkedTopic = () => {
+    if (topics.some((topic) => '#' + topic.id === location.hash)) examples.open = true;
+  };
+  window.addEventListener('hashchange', revealLinkedTopic);
+  revealLinkedTopic();
   const sync = () => {
     const active = topics.find((topic) => topic.open)?.id || '';
     select.value = active;

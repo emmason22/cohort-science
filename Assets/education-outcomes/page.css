@@ -411,7 +411,6 @@
   margin: 0 0 .65rem;
   color: #fff;
   font-family: "Spectral", Georgia, serif;
-  font-size: clamp(2.25rem, 4vw, 3.35rem);
   letter-spacing: -.025em;
 }
 
@@ -1689,7 +1688,6 @@
 
 .education-outcomes .outcome-demo h2 {
   color: #102c49;
-  font-size: clamp(2.25rem, 4.4vw, 4.25rem);
   line-height: 1.08;
 }
 
@@ -1989,8 +1987,38 @@
   min-width: 0;
 }
 
-.education-outcomes .outcome-exhibit-layout .outcome-topics:has(.outcome-topic[open]) .outcome-topic:not([open]) {
+.education-outcomes .outcome-research-examples > summary {
+  margin-top: 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.education-outcomes .outcome-research-examples > summary::-webkit-details-marker {
   display: none;
+}
+
+.education-outcomes .outcome-research-examples .outcome-topics {
+  display: grid;
+  gap: .65rem;
+  margin-top: 1rem;
+  border-top: 0;
+}
+
+.education-outcomes .outcome-research-examples .outcome-topic {
+  border: 0;
+}
+
+.education-outcomes .outcome-research-examples .outcome-topic > summary {
+  padding: .8rem 1rem;
+  border: 1px solid #b8d4e5;
+  border-radius: .5rem;
+  background: #e0eff6;
+  font-size: 1.125rem;
+}
+
+.education-outcomes .outcome-research-examples .outcome-topic > summary:hover,
+.education-outcomes .outcome-research-examples .outcome-topic[open] > summary {
+  background: #cde5f1;
 }
 
 .education-outcomes .outcome-topic-navigation {
