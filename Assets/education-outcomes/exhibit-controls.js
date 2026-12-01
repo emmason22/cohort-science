@@ -13,8 +13,7 @@
   const examples = document.createElement('details');
   examples.className = 'outcome-research-examples';
   const examplesLabel = document.createElement('summary');
-  examplesLabel.className = 'button';
-  examplesLabel.textContent = 'View examples of institutional research';
+  examplesLabel.textContent = 'View samples of institutional research';
   examples.append(examplesLabel);
   const openTopic = (topic) => {
     const hash = '#' + topic.id;

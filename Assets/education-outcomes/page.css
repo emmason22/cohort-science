@@ -1988,9 +1988,22 @@
 }
 
 .education-outcomes .outcome-research-examples > summary {
-  margin-top: 0;
+  display: flex;
+  align-items: center;
+  min-height: 5rem;
+  padding: 1.1rem clamp(1rem, 3vw, 2rem);
+  border: 1px solid #cbd3da;
+  border-radius: .65rem;
+  background: #eef0f2;
+  color: #1f4f7e;
   cursor: pointer;
+  font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+  font-weight: 700;
   list-style: none;
+}
+
+.education-outcomes .outcome-research-examples > summary:hover {
+  background: #e3e7ea;
 }
 
 .education-outcomes .outcome-research-examples > summary::-webkit-details-marker {
