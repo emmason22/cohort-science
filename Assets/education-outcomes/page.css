@@ -283,6 +283,83 @@
   box-shadow: 0 20px 38px rgba(16, 44, 73, .26), 0 4px 10px rgba(16, 44, 73, .12), 0 0 0 2px rgba(111, 196, 220, .2);
 }
 
+.education-outcomes .report-cover-art {
+  position: relative;
+  display: flex;
+  aspect-ratio: 264 / 342;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 8% 8% 9%;
+  border: 1px solid rgba(16, 44, 73, .11);
+  border-radius: .3rem;
+  background:
+    radial-gradient(circle at 82% 70%, rgba(112, 213, 221, .75) 0 3%, transparent 3.5%),
+    radial-gradient(circle at 65% 79%, rgba(112, 213, 221, .5) 0 2%, transparent 2.5%),
+    linear-gradient(145deg, transparent 58%, rgba(112, 213, 221, .23) 58.4% 59%, transparent 59.4%),
+    linear-gradient(30deg, #0f304d, #17677b 58%, #25a4aa);
+  box-shadow: 0 14px 30px rgba(16, 44, 73, .13);
+  color: #fff;
+  transition: border-color .4s ease, box-shadow .4s ease;
+}
+
+.education-outcomes .report-cover-art::before,
+.education-outcomes .report-cover-art::after {
+  position: absolute;
+  border: 1px solid rgba(164, 235, 237, .35);
+  border-radius: 50%;
+  content: "";
+}
+
+.education-outcomes .report-cover-art::before {
+  width: 64%;
+  aspect-ratio: 1;
+  right: -22%;
+  bottom: -7%;
+}
+
+.education-outcomes .report-cover-art::after {
+  width: 42%;
+  aspect-ratio: 1;
+  right: -4%;
+  bottom: 4%;
+}
+
+.education-outcomes .report-cover-kicker {
+  font: 600 4.2cqi/1.2 Inter, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.education-outcomes .report-cover-art strong {
+  max-width: 75%;
+  margin-top: 52%;
+  font: 600 8.5cqi/1 Spectral, Georgia, serif;
+}
+
+.education-outcomes .report-cover-art-detail {
+  max-width: 68%;
+  margin-top: 6%;
+  color: #d8f4f4;
+  font: 500 4cqi/1.3 Inter, sans-serif;
+}
+
+.education-outcomes .report-cover-art-mark {
+  margin-top: auto;
+  font: 700 7cqi/1 Inter, sans-serif;
+  letter-spacing: .05em;
+}
+
+.education-outcomes .report-cover--miami-dade .report-cover-title {
+  inset: 20.6% 5.4% auto;
+  min-height: 18%;
+  font-size: 3.85cqi;
+}
+
+.education-outcomes .hero-report.is-active .report-cover-art {
+  border-color: rgba(111, 196, 220, .72);
+  box-shadow: 0 20px 38px rgba(16, 44, 73, .26), 0 4px 10px rgba(16, 44, 73, .12), 0 0 0 2px rgba(111, 196, 220, .2);
+}
+
 .education-outcomes .hero-report-arrow {
   position: absolute;
   top: 50%;
@@ -2051,6 +2128,139 @@
   color: #135b75;
   font-weight: 650;
   text-underline-offset: .17em;
+}
+
+.education-outcomes .outcome-topic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin: 1rem 0 .55rem;
+}
+
+.education-outcomes .outcome-topic-pill {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .48rem;
+  padding: .62rem .88rem;
+  border: 1px solid #9fb9c8;
+  border-radius: 999px;
+  background: #f6fafc;
+  color: #163a5b;
+  cursor: pointer;
+  font: 650 .95rem/1.15 Inter, system-ui, sans-serif;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease,
+    box-shadow 180ms ease, transform 180ms ease;
+}
+
+.education-outcomes .outcome-topic-pill:hover {
+  border-color: #087891;
+  background: #e8f4f7;
+  transform: translateY(-1px);
+}
+
+.education-outcomes .outcome-topic-pill[aria-selected="true"] {
+  border-color: #102c49;
+  background: #102c49;
+  box-shadow: 0 .45rem 1rem rgba(16, 44, 73, .18);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.education-outcomes .outcome-topic-pill:focus-visible {
+  outline: 3px solid #087891;
+  outline-offset: 2px;
+}
+
+.education-outcomes .outcome-topic-pill-icon {
+  display: inline-grid;
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: 0 0 1.2rem;
+  place-items: center;
+}
+
+.education-outcomes .outcome-topic-pill-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.education-outcomes .has-outcome-pills .outcome-methodology-link {
+  margin: .35rem 0 1.15rem;
+}
+
+.education-outcomes .has-outcome-pills .outcome-exhibit-layout {
+  display: block;
+}
+
+.education-outcomes .has-outcome-pills .outcome-topics {
+  margin-bottom: 1.75rem;
+  border-top: 0;
+}
+
+.education-outcomes .has-outcome-pills .outcome-topic {
+  border: 1px solid #bed1dc;
+  border-radius: 1rem;
+  box-shadow: 0 .75rem 2rem rgba(16, 44, 73, .08);
+}
+
+.education-outcomes .has-outcome-pills .outcome-topic[open] {
+  overflow: clip;
+  background: #eff6fa;
+  box-shadow: 0 .85rem 2.2rem rgba(16, 44, 73, .11), inset 4px 0 #087891;
+}
+
+.education-outcomes .has-outcome-pills .outcome-topic[open] > summary {
+  display: none;
+}
+
+.education-outcomes .has-outcome-pills .outcome-topic-description {
+  margin: 0;
+  padding-block: 1.15rem .3rem;
+  font-weight: 550;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .education-outcomes .has-outcome-pills .outcome-topic[open] {
+    animation: outcome-sample-expand 320ms cubic-bezier(.2, .72, .25, 1) both;
+  }
+}
+
+@keyframes outcome-sample-expand {
+  from {
+    opacity: 0;
+    transform: translateY(.55rem) scale(.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .education-outcomes .outcome-topic-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+  }
+
+  .education-outcomes .outcome-topic-pill {
+    width: 100%;
+    justify-content: flex-start;
+    padding-inline: .72rem;
+    font-size: .88rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .education-outcomes .outcome-topic-pills {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .education-outcomes .outcome-after-exhibits {
