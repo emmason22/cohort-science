@@ -207,7 +207,7 @@ if (clientIdentification) {
   if (clientName) {
     const auditPeriod = pageParameters.get('period')?.trim().slice(0, 40)
       || new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(new Date());
-    clientIdentification.textContent = `Prepared for ${clientName} Â· ${auditPeriod}`;
+    clientIdentification.textContent = `Prepared for ${clientName} · ${auditPeriod}`;
     clientIdentification.hidden = false;
   }
 }
