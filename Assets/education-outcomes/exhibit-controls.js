@@ -88,7 +88,7 @@
   close.type = 'button';
   close.className = 'outcome-chart-close';
   close.setAttribute('aria-label', 'Close enlarged chart');
-  close.textContent = 'Ã—';
+  close.textContent = '×';
   header.append(title, close);
   const viewport = document.createElement('div');
   viewport.className = 'outcome-chart-dialog-image';
