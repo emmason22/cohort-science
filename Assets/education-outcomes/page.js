@@ -186,16 +186,16 @@ if (!reduceRevealMotion.matches && 'IntersectionObserver' in window && 'animate'
   });
 }
 
-function revealWhenVisible(element, reveal) {
+function revealWhenVisible(element, reveal, threshold = .15) {
   if (!('IntersectionObserver' in window)) {
     reveal();
     return () => {};
   }
   const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
+    if (!entry.isIntersecting || entry.intersectionRatio < threshold) return;
     observer.disconnect();
     if (!reduceRevealMotion.matches) reveal();
-  }, { threshold: .15 });
+  }, { threshold });
   observer.observe(element);
   return () => observer.disconnect();
 }
@@ -231,12 +231,6 @@ if (topics.length) {
       typed.textContent = '';
     };
 
-    topic.addEventListener('exhibit-motion-start', () => {
-      restoreQuestion();
-      topicAnimations.forEach((animation) => animation.finish());
-      topicAnimations = [];
-    });
-
     topic.addEventListener('toggle', () => {
       topicAnimations.forEach((animation) => animation.cancel());
       topicAnimations = [];
@@ -248,7 +242,7 @@ if (topics.length) {
         return;
       }
 
-      else history.replaceState(null, '', '#' + topic.id);
+      history.replaceState(null, '', '#' + topic.id);
       const cards = topic.querySelector('.outcome-topic-grid');
       if (!reduceMotion.matches && cards.animate) {
         topicAnimations.push(cards.animate(
@@ -268,6 +262,7 @@ if (topics.length) {
           const type = (now) => {
             if (now >= start + duration || reduceMotion.matches || !topic.open) {
               restoreQuestion();
+              if (topic.open) topic.dispatchEvent(new Event('outcome-question-ready'));
               return;
             }
             const length = Math.max(1, Math.floor((now - start) / duration * letters.length));
@@ -275,7 +270,9 @@ if (topics.length) {
             typingFrame = requestAnimationFrame(type);
           };
           typingFrame = requestAnimationFrame(type);
-        });
+        }, 1);
+      } else {
+        topic.dispatchEvent(new Event('outcome-question-ready'));
       }
 
       const chartWindow = topic.querySelector('iframe')?.contentWindow;

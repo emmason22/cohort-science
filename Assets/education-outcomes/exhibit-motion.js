@@ -109,7 +109,11 @@
     stage.append(canvas);
     let backdrop;
     let frame = 0;
+    let entrance;
     let played = false;
+    let questionReady = false;
+    let visible = false;
+    if (!reducedMotion.matches) stage.style.visibility = 'hidden';
 
     function finish() {
       cancelAnimationFrame(frame);
@@ -117,9 +121,14 @@
     }
 
     function play() {
-      if (played || reducedMotion.matches || !topic.open || !image.naturalWidth) return;
+      if (played || !questionReady || !visible || reducedMotion.matches || !topic.open || !image.naturalWidth) return;
       played = true;
       const ctx = canvas.getContext('2d');
+      stage.style.visibility = '';
+      entrance = stage.animate?.(
+        [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 260, easing: 'ease-out' }
+      );
       if (!ctx) return;
       try {
         backdrop ||= makeBackdrop(image, regions);
@@ -127,7 +136,6 @@
         return;
       }
       if (!backdrop) return;
-      topic.dispatchEvent(new Event('exhibit-motion-start'));
       canvas.width = backdrop.width;
       canvas.height = backdrop.height;
       const started = performance.now();
@@ -149,22 +157,31 @@
       frame = requestAnimationFrame(tick);
     }
 
-    let visible = false;
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) play();
     }, { threshold: .12 });
     observer.observe(stage);
-    image.addEventListener('load', () => { if (visible) play(); });
+    image.addEventListener('load', play);
+    image.addEventListener('error', () => { stage.style.visibility = ''; });
+    topic.addEventListener('outcome-question-ready', () => {
+      questionReady = true;
+      requestAnimationFrame(play);
+    });
     topic.addEventListener('toggle', () => {
-      if (topic.open && visible) play();
       if (!topic.open) {
         finish();
+        entrance?.cancel();
         played = false;
+        questionReady = false;
+        stage.style.visibility = reducedMotion.matches ? '' : 'hidden';
       }
     });
     reducedMotion.addEventListener('change', () => {
-      if (reducedMotion.matches) finish();
+      if (!reducedMotion.matches) return;
+      finish();
+      entrance?.cancel();
+      stage.style.visibility = '';
     });
   }
 })();
