@@ -100,7 +100,7 @@ if (reportCarousel && reportPrevious && reportNext) {
   setActiveReport();
   if (!reducedMotion.matches) {
     coverEntrance = reportSlides.slice(0, Math.max(2, getVisibleReportCount())).flatMap((slide, index) => {
-      const cover = slide.querySelector('img');
+      const cover = slide.querySelector('img, .report-cover-art');
       if (!cover?.animate) return [];
       return [cover.animate(
         [
@@ -207,7 +207,7 @@ if (clientIdentification) {
   if (clientName) {
     const auditPeriod = pageParameters.get('period')?.trim().slice(0, 40)
       || new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(new Date());
-    clientIdentification.textContent = `Prepared for ${clientName} · ${auditPeriod}`;
+    clientIdentification.textContent = `Prepared for ${clientName} Â· ${auditPeriod}`;
     clientIdentification.hidden = false;
   }
 }
