@@ -100,7 +100,7 @@ if (reportCarousel && reportPrevious && reportNext) {
   setActiveReport();
   if (!reducedMotion.matches) {
     coverEntrance = reportSlides.slice(0, Math.max(2, getVisibleReportCount())).flatMap((slide, index) => {
-      const cover = slide.querySelector('img');
+      const cover = slide.querySelector('img, .report-cover-art');
       if (!cover?.animate) return [];
       return [cover.animate(
         [
