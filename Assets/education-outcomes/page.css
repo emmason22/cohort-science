@@ -2215,6 +2215,7 @@
   box-shadow: 0 .85rem 2.2rem rgba(16, 44, 73, .11), inset 4px 0 #087891;
 }
 
+.education-outcomes .has-outcome-pills .outcome-topic:not([open]),
 .education-outcomes .has-outcome-pills .outcome-topic[open] > summary {
   display: none;
 }
