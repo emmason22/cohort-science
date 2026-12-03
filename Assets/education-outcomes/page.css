@@ -1946,6 +1946,16 @@
   line-height: 1.2;
 }
 
+.education-outcomes .institution-coverage-notice {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  border-inline-start: 3px solid #087891;
+  border-radius: .35rem;
+  background: #edf5f8;
+  color: #263f52;
+  font: 500 1rem/1.6 Inter, system-ui, sans-serif;
+}
+
 .education-outcomes .outcomes-cover-examples {
   min-width: 0;
 }
