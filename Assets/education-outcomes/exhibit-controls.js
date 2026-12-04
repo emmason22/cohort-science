@@ -36,7 +36,14 @@
     button.setAttribute('role', 'tab');
     button.setAttribute('aria-controls', topic.id);
     button.innerHTML = `<span class="outcome-topic-pill-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${pillIcons[index]}</svg></span><span>${name}</span>`;
-    button.addEventListener('click', () => openTopic(topic));
+    button.addEventListener('click', () => {
+      if (topic.open) {
+        topic.open = false;
+        history.replaceState(null, '', '#dashboard-preview');
+      } else {
+        openTopic(topic);
+      }
+    });
     button.addEventListener('keydown', (event) => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();
