@@ -327,10 +327,10 @@ if (flow) {
   });
 }
 
-const logoGrid = document.querySelector('#institution-logos');
-const logoToggle = document.querySelector('#institution-logos-toggle');
-
-if (logoGrid && logoToggle && logoGrid.children.length > 36) {
+const initializeInstitutionLogos = () => {
+  const logoGrid = document.querySelector('#institution-logos');
+  const logoToggle = document.querySelector('#institution-logos-toggle');
+  if (!logoGrid || !logoToggle || logoGrid.children.length <= 36) return;
   const logoScaleOverrides = new Map([
     ['075-166027_harvard-business-school.png', 1.35],
     ['153-190150_columbia-business-school.png', 1.5],
@@ -433,4 +433,5 @@ if (logoGrid && logoToggle && logoGrid.children.length > 36) {
       firstExtraLogo.focus();
     }
   });
-}
+};
+document.addEventListener('includes:loaded', initializeInstitutionLogos, { once: true });

@@ -1,0 +1,131 @@
+.market-signal .outcome-exhibit-layout .outcome-response {
+  display: block;
+}
+
+.market-signal .outcome-example {
+  margin-inline: 0;
+}
+
+.market-signal .outcome-card-header {
+  color: var(--workspace-ink);
+  font-weight: 700;
+}
+
+.market-signal .methodology-heading p,
+.market-signal .methodology-steps p,
+.market-signal .methodology-disclosure {
+  color: var(--workspace-muted);
+  font-size: 1rem;
+}
+
+.market-signal .methodology-heading p {
+  margin: .65rem 0 0;
+}
+
+.market-signal .methodology-steps li {
+  border-radius: .6rem;
+}
+
+.market-signal .methodology-steps h4 {
+  font-size: 1.05rem;
+}
+
+.market-framework {
+  margin-block: 1.5rem 1.25rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #afcbd8;
+  border-radius: .9rem;
+  background: #fff;
+  color: var(--workspace-ink);
+}
+
+.market-framework h4 {
+  margin: 0;
+  font: 700 clamp(1.25rem, 2.9vw, 1.9rem)/1.2 Spectral, Georgia, serif;
+}
+
+.market-framework > p {
+  margin: .35rem 0 1.25rem;
+}
+
+.market-framework dl {
+  margin: 0;
+}
+
+.market-framework dt {
+  font-weight: 700;
+}
+
+.market-framework dd {
+  margin: .4rem 0 0;
+  color: #2c4d5b;
+  line-height: 1.5;
+}
+
+.market-framework .framework-roof {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #e1eaed;
+  border-radius: .6rem;
+}
+
+.framework-roof > div,
+.framework-pillars > div,
+.framework-foundation > div {
+  padding: 1rem;
+}
+
+.market-framework .framework-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem;
+  margin-block: .8rem;
+}
+
+.framework-pillars > div {
+  background: #dff2f9;
+  border-block: 2px solid #9fcedf;
+}
+
+.market-framework .framework-foundation {
+  text-align: center;
+  background: #e1eaed;
+  border-radius: .3rem;
+}
+
+@media (min-width: 880px) {
+  .market-framework .framework-roof {
+    position: relative;
+    isolation: isolate;
+    background: none;
+    padding: 3rem clamp(1rem, 13%, 11rem) 0;
+    text-align: center;
+  }
+
+  .market-framework .framework-roof::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(#e8eff2, #cbdce3);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    content: "";
+  }
+}
+
+@media (max-width: 879px) {
+  .market-framework .framework-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .market-signal .methodology-steps,
+  .market-framework .framework-roof,
+  .market-framework .framework-pillars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .market-framework .framework-foundation {
+    text-align: left;
+  }
+}
