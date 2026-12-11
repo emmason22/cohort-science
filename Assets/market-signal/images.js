@@ -18,7 +18,14 @@
   // Native lazy loading can fetch several rows of logos on first paint.
   // Observe the fixed-size tiles so the grid still reserves its full height.
   if (!('IntersectionObserver' in window)) return;
-  document.addEventListener('includes:loaded', () => {
+  const coverage = document.querySelector('.outcomes-coverage');
+  if (!coverage) return;
+  const deferLogos = () => {
+    const logos = coverage.querySelector('#institution-logos');
+    if (!logos) return;
+    // The partial can arrive before the header and footer finish loading.
+    // Pause its images as soon as its markup is inserted.
+    partialObserver.disconnect();
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -28,7 +35,7 @@
         observer.unobserve(tile);
       }
     }, { rootMargin: '400px 0px' });
-    for (const image of document.querySelectorAll('#institution-logos img')) {
+    for (const image of logos.querySelectorAll('img')) {
       if (image.complete && image.naturalWidth) continue;
       const tile = image.closest('.logo-tile');
       // Keep the institution name available to screen readers before scrolling.
@@ -36,5 +43,8 @@
       image.hidden = true;
       observer.observe(tile);
     }
-  }, { once: true });
+  };
+  const partialObserver = new MutationObserver(deferLogos);
+  partialObserver.observe(coverage, { childList: true, subtree: true });
+  deferLogos();
 })();
