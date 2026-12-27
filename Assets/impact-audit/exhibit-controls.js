@@ -18,7 +18,7 @@
   ];
   const pills = document.createElement('div');
   pills.className = 'outcome-topic-pills';
-  pills.setAttribute('role', 'tablist');
+  pills.setAttribute('role', 'group');
   pills.setAttribute('aria-label', 'Impact Audit sample exhibits');
   const buttons = new Map();
   const openTopic = (topic) => {
@@ -28,14 +28,20 @@
       if (item !== topic) item.open = false;
     }
     topic.open = true;
+    sync();
   };
   for (const [index, topic] of topics.entries()) {
     const name = topic.querySelector('.outcome-topic-name').textContent.trim();
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'outcome-topic-pill';
-    button.setAttribute('role', 'tab');
     button.setAttribute('aria-controls', topic.id);
+    const prepareImage = () => {
+      const image = topic.querySelector('.outcome-exhibit');
+      if (image) image.loading = 'eager';
+    };
+    button.addEventListener('pointerdown', prepareImage);
+    button.addEventListener('focus', prepareImage);
     button.innerHTML = `<span class="outcome-topic-pill-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${pillIcons[index]}</svg></span><span>${name}</span>`;
     button.addEventListener('click', () => {
       if (topic.open) {
@@ -44,6 +50,7 @@
       } else {
         openTopic(topic);
       }
+      sync();
     });
     button.addEventListener('keydown', (event) => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
@@ -67,8 +74,7 @@
     const active = topics.find((topic) => topic.open)?.id || '';
     for (const [id, button] of buttons) {
       const selected = id === active;
-      button.setAttribute('aria-selected', String(selected));
-      button.tabIndex = selected || !active && id === topics[0].id ? 0 : -1;
+      button.setAttribute('aria-expanded', String(selected));
     }
   };
   for (const topic of topics) topic.addEventListener('toggle', sync);
@@ -112,15 +118,46 @@
   fit.type = detail.type = 'button';
   fit.textContent = 'Fit chart';
   detail.textContent = 'Show detail';
-  const setDetail = (show) => {
-    viewport.classList.toggle('is-detail', show);
-    fit.setAttribute('aria-pressed', String(!show));
-    detail.setAttribute('aria-pressed', String(show));
-    viewport.scrollTo(0, 0);
+  const zoomOut = document.createElement('button');
+  const zoomIn = document.createElement('button');
+  zoomOut.type = zoomIn.type = 'button';
+  zoomOut.className = zoomIn.className = 'impact-chart-zoom';
+  zoomOut.setAttribute('aria-label', 'Zoom out');
+  zoomIn.setAttribute('aria-label', 'Zoom in');
+  zoomOut.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>';
+  zoomIn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>';
+  const zoomStatus = document.createElement('span');
+  zoomStatus.className = 'impact-chart-zoom-status';
+  zoomStatus.setAttribute('role', 'status');
+  zoomStatus.setAttribute('aria-atomic', 'true');
+  enlarged.draggable = false;
+  let zoom = 1;
+  const setZoom = (level, reset = false) => {
+    const previousWidth = enlarged.getBoundingClientRect().width || viewport.clientWidth;
+    const previousHeight = enlarged.getBoundingClientRect().height || viewport.clientHeight;
+    const centerX = (viewport.scrollLeft + viewport.clientWidth / 2) / previousWidth;
+    const centerY = (viewport.scrollTop + viewport.clientHeight / 2) / previousHeight;
+    zoom = Math.max(1, Math.min(3, level));
+    enlarged.style.width = `${zoom * 100}%`;
+    fit.setAttribute('aria-pressed', String(zoom === 1));
+    detail.setAttribute('aria-pressed', String(zoom === 3));
+    zoomOut.disabled = zoom === 1;
+    zoomIn.disabled = zoom === 3;
+    zoomStatus.textContent = `Zoom ${Math.round(zoom * 100)}%`;
+    if (reset || zoom === 1) {
+      viewport.scrollTo(0, 0);
+    } else {
+      viewport.scrollTo(
+        centerX * enlarged.getBoundingClientRect().width - viewport.clientWidth / 2,
+        centerY * enlarged.getBoundingClientRect().height - viewport.clientHeight / 2
+      );
+    }
   };
-  fit.addEventListener('click', () => setDetail(false));
-  detail.addEventListener('click', () => setDetail(true));
-  toolbar.append(fit, detail);
+  fit.addEventListener('click', () => setZoom(1));
+  detail.addEventListener('click', () => setZoom(3));
+  zoomOut.addEventListener('click', () => setZoom(zoom - .5));
+  zoomIn.addEventListener('click', () => setZoom(zoom + .5));
+  toolbar.append(fit, detail, zoomOut, zoomIn, zoomStatus);
   dialog.append(header, toolbar, viewport);
   document.body.append(dialog);
   let opener;
@@ -153,7 +190,7 @@
       enlarged.height = Number(image.getAttribute('height'));
       dialog.showModal();
       document.body.classList.add('outcome-chart-dialog-open');
-      setDetail(false);
+      setZoom(1, true);
       close.focus();
     });
   }

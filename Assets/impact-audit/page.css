@@ -1,7 +1,7 @@
 .impact-audit .impact-framework { margin: 1.5rem 0; padding: clamp(1rem, 3vw, 2rem); border: 1px solid #afcbd8; border-radius: .9rem; background: white; color: #102c49; }
 .impact-audit .impact-framework h4 { margin: 0 0 .5rem; font: 700 clamp(1.25rem, 2.9vw, 1.9rem)/1.2 Spectral, Georgia, serif; }
 .impact-audit .impact-framework-scroll { overflow-x: auto; margin-top: 1rem; }
-.impact-audit .impact-framework svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.impact-audit .impact-framework-scroll img { display: block; width: 100%; min-width: 760px; height: auto; }
 .impact-audit .impact-framework-note, .impact-audit .impact-sample-note { color: #415869; font: 500 .95rem/1.6 Inter, sans-serif; }
 .impact-audit .impact-sample-note { margin: 1.25rem 0; }
 
@@ -13,6 +13,55 @@
 .impact-audit .outcome-exhibit-scroll {
   padding: clamp(.65rem, 1.6vw, 1.15rem);
   background: #fbfdfe;
+}
+.impact-audit .outcome-topic-pill[aria-expanded="true"] {
+  border-color: #102c49;
+  background: #102c49;
+  box-shadow: 0 .45rem 1rem rgba(16, 44, 73, .18);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.impact-audit .outcome-chart-view-options .impact-chart-zoom {
+  display: inline-grid;
+  width: 44px;
+  padding: .55rem;
+  place-items: center;
+}
+.impact-audit .impact-chart-zoom svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.impact-audit .impact-chart-zoom:disabled { opacity: .45; cursor: default; }
+.impact-audit .impact-chart-zoom-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.impact-audit .outcome-chart-dialog-image {
+  touch-action: pan-x pan-y pinch-zoom;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: #587d94 #e7f0f4;
+  scrollbar-width: thin;
+}
+.impact-audit .outcome-chart-dialog-image::-webkit-scrollbar { width: 8px; height: 8px; }
+.impact-audit .outcome-chart-dialog-image::-webkit-scrollbar-thumb { background: #587d94; border-radius: 8px; }
+.impact-audit .outcome-chart-dialog-image::-webkit-scrollbar-track { background: #e7f0f4; }
+@media (max-width: 420px) {
+  .impact-audit .outcome-chart-view-options { gap: .25rem; padding-inline: .5rem; }
+  .impact-audit .outcome-chart-view-options button:not(.impact-chart-zoom) {
+    padding-inline: .5rem;
+    font-size: .85rem;
+  }
 }
 
 .impact-audit .impact-framework-mobile { display: none; }
