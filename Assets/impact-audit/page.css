@@ -1,0 +1,20 @@
+.impact-audit .impact-framework { margin: 1.5rem 0; padding: clamp(1rem, 3vw, 2rem); border: 1px solid #afcbd8; border-radius: .9rem; background: white; color: #102c49; }
+.impact-audit .impact-framework h4 { margin: 0 0 .5rem; font: 700 clamp(1.25rem, 2.9vw, 1.9rem)/1.2 Spectral, Georgia, serif; }
+.impact-audit .impact-framework-scroll { overflow-x: auto; margin-top: 1rem; }
+.impact-audit .impact-framework svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.impact-audit .impact-framework-note, .impact-audit .impact-sample-note { color: #415869; font: 500 .95rem/1.6 Inter, sans-serif; }
+.impact-audit .impact-sample-note { margin: 1.25rem 0; }
+
+.impact-audit .impact-framework-mobile { display: none; }
+@media (max-width: 700px) {
+  .impact-audit .impact-framework-scroll { display: none; }
+  .impact-audit .impact-framework-mobile { display: block; margin-top: 1.25rem; }
+  .impact-audit .impact-framework-label { color: #087891; font: 700 .8rem/1.4 Inter, sans-serif; text-transform: uppercase; letter-spacing: .08em; }
+  .impact-audit .impact-framework-mobile ul { padding-left: 1.25rem; margin: .7rem 0 1.5rem; }
+  .impact-audit .impact-framework-mobile li { line-height: 1.55; }
+  .impact-audit .impact-framework-mobile ol { list-style: none; counter-reset: impact-method; padding: 0; display: grid; gap: .75rem; }
+  .impact-audit .impact-framework-mobile ol li { counter-increment: impact-method; position: relative; padding: 1rem 1rem 1rem 3.4rem; border: 1px solid #c3d8e0; border-radius: .65rem; background: #f6fafb; }
+  .impact-audit .impact-framework-mobile ol li::before { content: counter(impact-method); position: absolute; top: 1rem; left: 1rem; display: grid; place-items: center; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: #087891; color: white; font-weight: 700; }
+  .impact-audit .impact-framework-mobile h5 { margin: 0 0 .3rem; font: 700 1rem/1.35 Inter, sans-serif; }
+  .impact-audit .impact-framework-mobile p { margin: 0; color: #415869; font: 400 .95rem/1.5 Inter, sans-serif; }
+}
