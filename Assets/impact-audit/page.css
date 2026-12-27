@@ -4,10 +4,6 @@
 .impact-audit .impact-framework svg { display: block; width: 100%; min-width: 760px; height: auto; }
 .impact-audit .impact-framework-note, .impact-audit .impact-sample-note { color: #415869; font: 500 .95rem/1.6 Inter, sans-serif; }
 .impact-audit .impact-sample-note { margin: 1.25rem 0; }
-.impact-audit .impact-contact-email { margin: .75rem 0 0; color: #415869; font: 500 .95rem/1.5 Inter, sans-serif; }
-.impact-audit .impact-contact-email a { color: #075e78; text-decoration: underline; }
-.impact-audit .outcomes-conversion .impact-contact-email { color: #fff; margin: 0; }
-.impact-audit .outcomes-conversion .impact-contact-email a { color: #fff; }
 
 .impact-audit .outcome-topic .outcome-example {
   border-color: #b1ccd8;
@@ -32,3 +28,8 @@
   .impact-audit .impact-framework-mobile h5 { margin: 0 0 .3rem; font: 700 1rem/1.35 Inter, sans-serif; }
   .impact-audit .impact-framework-mobile p { margin: 0; color: #415869; font: 400 .95rem/1.5 Inter, sans-serif; }
 }
+
+/* Keep the product page steady while retaining its controls. */
+.impact-audit .outcomes-hero-copy,
+.impact-audit .has-outcome-pills .outcome-topic[open] { animation: none; }
+.impact-audit .outcome-topic::details-content { transition: none; }
