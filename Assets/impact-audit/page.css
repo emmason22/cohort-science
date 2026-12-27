@@ -5,6 +5,16 @@
 .impact-audit .impact-framework-note, .impact-audit .impact-sample-note { color: #415869; font: 500 .95rem/1.6 Inter, sans-serif; }
 .impact-audit .impact-sample-note { margin: 1.25rem 0; }
 
+.impact-audit .outcome-topic .outcome-example {
+  border-color: #b1ccd8;
+  border-top: 3px solid #087891;
+  box-shadow: 0 .65rem 1.8rem rgba(16, 44, 73, .1);
+}
+.impact-audit .outcome-exhibit-scroll {
+  padding: clamp(.65rem, 1.6vw, 1.15rem);
+  background: #fbfdfe;
+}
+
 .impact-audit .impact-framework-mobile { display: none; }
 @media (max-width: 700px) {
   .impact-audit .impact-framework-scroll { display: none; }
