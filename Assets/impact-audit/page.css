@@ -4,6 +4,10 @@
 .impact-audit .impact-framework svg { display: block; width: 100%; min-width: 760px; height: auto; }
 .impact-audit .impact-framework-note, .impact-audit .impact-sample-note { color: #415869; font: 500 .95rem/1.6 Inter, sans-serif; }
 .impact-audit .impact-sample-note { margin: 1.25rem 0; }
+.impact-audit .impact-contact-email { margin: .75rem 0 0; color: #415869; font: 500 .95rem/1.5 Inter, sans-serif; }
+.impact-audit .impact-contact-email a { color: #075e78; text-decoration: underline; }
+.impact-audit .outcomes-conversion .impact-contact-email { color: #fff; margin: 0; }
+.impact-audit .outcomes-conversion .impact-contact-email a { color: #fff; }
 
 .impact-audit .outcome-topic .outcome-example {
   border-color: #b1ccd8;
