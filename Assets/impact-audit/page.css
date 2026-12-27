@@ -19,7 +19,7 @@
   background: #102c49;
   box-shadow: 0 .45rem 1rem rgba(16, 44, 73, .18);
   color: #fff;
-  transform: translateY(-1px);
+  transform: none;
 }
 .impact-audit .outcome-chart-view-options .impact-chart-zoom {
   display: inline-grid;
@@ -82,3 +82,26 @@
 .impact-audit .outcomes-hero-copy,
 .impact-audit .has-outcome-pills .outcome-topic[open] { animation: none; }
 .impact-audit .outcome-topic::details-content { transition: none; }
+.impact-audit .outcome-topic-pill:hover { transform: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .impact-audit .outcome-topic-pill {
+    transition: background-color 140ms ease, border-color 140ms ease,
+      color 140ms ease, box-shadow 140ms ease;
+  }
+  .impact-audit .outcome-chart-dialog[open]::backdrop {
+    animation: impact-backdrop-in 160ms ease-out;
+  }
+  .impact-audit .impact-chart-zoom:not(:disabled) { transition: transform 100ms ease; }
+  .impact-audit .impact-chart-zoom:not(:disabled):active { transform: scale(.96); }
+}
+
+@keyframes impact-backdrop-in {
+  from { background-color: transparent; }
+  to { background-color: #102c49cc; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impact-audit .outcome-topic-pill,
+  .impact-audit .impact-chart-zoom { transition: none; }
+}
