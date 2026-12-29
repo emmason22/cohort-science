@@ -23,11 +23,11 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2"><link rel="icon" type="image/png" href="favicon.png?v=2"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="Assets/optimized/CohortHero-960.jpg" as="image" imagesrcset="Assets/optimized/CohortHero-960.jpg 960w, Assets/optimized/CohortHero-1600.jpg 1600w, Assets/CohortHero.png 2308w" imagesizes="100vw">
   <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Inter:wght@400;500;600;700&display=optional" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260803-1331">
+  <link rel="stylesheet" href="styles.css?v=salary-hero-29">
   <script defer src="includes.js"></script>
   <script defer src="script.js"></script>
+  <script defer src="Assets/homepage-motion.js?v=29"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Cohort Science™","url":"https://cohortscience.com/","logo":"https://cohortscience.com/Assets/CohortScienceLogonew.png"}</script>
 </head>
 <body>
@@ -36,19 +36,26 @@
   <div data-include="header"></div>
 
   <main id="main-content">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-shell">
-        <figure class="hero-image-wrap">
-          <img class="hero-image" src="Assets/optimized/CohortHero-1600.jpg" srcset="Assets/optimized/CohortHero-960.jpg 960w, Assets/optimized/CohortHero-1600.jpg 1600w, Assets/CohortHero.png 2308w" sizes="100vw" width="2308" height="1298" alt="Data-driven decision making in action" fetchpriority="high">
-        </figure>
-        <div class="hero-copy hero-copy-overlay">
-          <p class="eyebrow">Cohort Science™</p>
-          <h1 id="hero-title">The intelligence infrastructure for<br>high-stakes decisions in higher education.</h1>
-          <p class="lead">Investor-grade insights, built on the most comprehensive data platform in the sector.</p>
-          <p>Cohort Science™ integrates proprietary econometric models, labor market signals, and institutional data into decision-ready intelligence, structured for the pace and precision that institutional leaders, investors, and consultants require.</p>
-          <a class="button" href="#products">Discover Our Approach</a>
-        </div>
+    <section class="hero salary-hero" aria-labelledby="hero-title">
+      <div class="salary-copy">
+        <p class="eyebrow">Cohort Science™</p>
+        <h1 id="hero-title">The intelligence infrastructure for <br>high-stakes decisions in <span>higher education.</span></h1>
+        <p class="lead">Investor-grade insights, built on the most comprehensive data platform in the sector.</p>
+        <p>Cohort Science™ integrates proprietary econometric models, labor market signals, and institutional data into decision-ready intelligence, structured for the pace and precision that institutional leaders, investors, and consultants require.</p>
+        <a class="button" href="#products">Discover Our Approach
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+        </a>
       </div>
+      <figure id="hero-exhibits" class="salary-chart" aria-labelledby="salary-title">
+        <figcaption>
+          <strong id="salary-title">Salary Outcomes</strong>
+          <span>Index (Year 0 = 100)</span>
+        </figcaption>
+        <div class="salary-plot">
+          <noscript><img src="Assets/education-outcomes/exhibits/salary-outcomes.png" alt="Indexed average salary by years after graduation across cohorts." width="1200" height="437"></noscript>
+        </div>
+      </figure>
+      <p class="salary-note">Approximate index values, traced from an anonymized exhibit.</p>
     </section>
 
     <section id="shift" class="section-pad reveal" aria-labelledby="shift-title">
@@ -117,34 +124,41 @@
         <p>Empowering institutional leaders and strategic partners with the intelligence needed to drive enrollment growth, strengthen graduate outcomes, and maximize institutional impact.</p>
         <div class="cards-grid">
           <article class="card">
-            <img class="product-card-image" src="Assets/optimized/products/market-signal-1200.jpg" srcset="Assets/optimized/products/market-signal-768.jpg 768w, Assets/optimized/products/market-signal-1200.jpg 1200w, Assets/market-signal.png 2120w" width="2120" height="1414" sizes="(max-width: 759px) 100vw, (max-width: 1079px) 50vw, 33vw" loading="lazy" decoding="async" alt="Market Signal product visualization">
+            <div class="product-tablet"><figure class="product-exhibit product-exhibit--market" tabindex="0"><div class="product-chart-window"><img class="product-card-image" src="Assets/homepage-charts/market-blue.png" data-chart-motion="market" alt="Sample exhibit: Student demand trends by state" loading="lazy" decoding="async"></div><div class="mobile-product-panels mobile-market-panels">
+              <img src="Assets/homepage-charts/mobile-market-demand.png" alt="Average monthly student demand search volume by state" loading="lazy">
+              <img src="Assets/homepage-charts/mobile-market-cost.png" alt="Average cost per click by state" loading="lazy">
+              <img src="Assets/homepage-charts/mobile-market-completions.png" alt="Master's degree completions in nonprofit administration by state, 2019 to 2023" loading="lazy">
+              <img src="Assets/homepage-charts/mobile-market-growth.png" alt="Degree completion growth by state, 2019 to 2023" loading="lazy">
+            </div><figcaption>Sample exhibit</figcaption></figure></div>
+            <div class="product-copy">
             <h3><a href="market-signal.html">Market Signal™</a></h3>
             <p class="card-subhead">Forecast Demand. Optimize Growth.</p>
-            <ul>
-              <li>Predict enrollment demand and revenue potential for new and existing academic programs using market and demographic intelligence</li>
-              <li>Identify high-value student markets by geography, population, and program affinity to improve recruitment effectiveness</li>
-              <li>Model the impact of tuition, financial aid, and marketing strategies to support data-driven enrollment planning</li>
-            </ul>
+            <p class="product-description">Forecast enrollment demand and revenue, identify promising student markets, and understand how tuition, financial aid, and marketing influence growth.</p>
+            <a class="product-explore" href="market-signal.html">Explore Market Signal <span aria-hidden="true">→</span></a>
+            </div>
           </article>
           <article class="card">
-            <img class="product-card-image" src="Assets/optimized/products/economic-mobility-pathways-1200.jpg" srcset="Assets/optimized/products/economic-mobility-pathways-768.jpg 768w, Assets/optimized/products/economic-mobility-pathways-1200.jpg 1200w, Assets/economic-mobility-pathways.png 4000w" width="4000" height="2250" sizes="(max-width: 759px) 100vw, (max-width: 1079px) 50vw, 33vw" loading="lazy" decoding="async" alt="Education Outcomes Platform product visualization">
+            <div class="product-tablet"><figure class="product-exhibit product-exhibit--outcomes" tabindex="0"><div class="product-chart-window"><img class="product-card-image" src="Assets/homepage-charts/outcomes-blue.png" data-chart-motion="outcomes" alt="Sample exhibit: Graduate salary trends by cohort" loading="lazy" decoding="async"></div><figcaption>Sample exhibit</figcaption></figure></div>
+            <div class="product-copy">
             <h3><a href="education-outcomes.html">Education Outcomes Platform™</a></h3>
             <p class="card-subhead">Measure Success Beyond Graduation.</p>
-            <ul>
-              <li>Track graduate employment, earnings, and career progression across institutions, programs, and graduating cohorts</li>
-              <li>Identify the programs that drive the strongest workforce and economic outcomes, supporting curriculum and investment decisions</li>
-              <li>Strengthen employer partnerships and align academic offerings with evolving labor market demand</li>
-            </ul>
+            <p class="mobile-chart-hint">Swipe across the chart to see the full exhibit.</p>
+            <p class="product-description">Track graduate employment, earnings, and career progression to guide program investment and align academic offerings with workforce demand.</p>
+            <a class="product-explore" href="education-outcomes.html">Explore Education Outcomes <span aria-hidden="true">→</span></a>
+            </div>
           </article>
           <article class="card">
-            <img class="product-card-image" src="Assets/optimized/products/impact-audit-1200.jpg" srcset="Assets/optimized/products/impact-audit-768.jpg 768w, Assets/optimized/products/impact-audit-1200.jpg 1200w, Assets/impact-audit.png 2308w" width="2308" height="1298" sizes="(max-width: 759px) 100vw, (max-width: 1079px) 50vw, 33vw" loading="lazy" decoding="async" alt="Impact Audit product visualization">
+            <div class="product-tablet"><figure class="product-exhibit product-exhibit--impact" tabindex="0"><div class="product-chart-window"><img class="product-card-image" src="Assets/homepage-charts/impact-blue.png" data-chart-motion="impact" alt="Sample exhibit: Retention and persistence by cohort" loading="lazy" decoding="async"></div><div class="mobile-product-panels mobile-impact-panels">
+              <img src="Assets/homepage-charts/mobile-impact-enrollment.png" alt="Enrollment movement from fall 2024 to fall 2025" loading="lazy">
+              <img src="Assets/homepage-charts/mobile-impact-retention.png" alt="Short-term and one-year retention rates by major" loading="lazy">
+            </div><figcaption>Sample exhibit</figcaption></figure></div>
+            <div class="product-copy">
             <h3><a href="impact-audit.html">Impact Audit™</a></h3>
             <p class="card-subhead">Independent. Evidence-Based. Investor-Grade.</p>
-            <ul>
-              <li>Evaluate program effectiveness, grant impact, and return on investment through objective, data-driven analysis</li>
-              <li>Deliver accreditation, board, and philanthropic reporting with rigorous outcomes measurement and benchmarking</li>
-              <li>Identify strategic opportunities for resource allocation and institutional growth through independent performance intelligence</li>
-            </ul>
+            <p class="mobile-chart-hint">Swipe across the charts to see the full exhibit.</p>
+            <p class="product-description">Evaluate program effectiveness, grant impact, and return on investment with evidence that supports reporting and resource decisions.</p>
+            <a class="product-explore" href="impact-audit.html">Explore Impact Audit <span aria-hidden="true">→</span></a>
+            </div>
           </article>
         </div>
       </div>
